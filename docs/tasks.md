@@ -1,0 +1,127 @@
+# Brain Explorer: v1 Tasks
+
+> Work through these **in order**, one task at a time. Each task is small enough to finish and check in one session.
+> When a task is done: tick its box, commit, and note anything important under it.
+> Based on `docs/spec.md` (what) and `docs/plan.md` (how).
+>
+> 👤 = needs the project owner (review, decision or approval)
+
+---
+
+## Phase 0: Foundations
+
+- [ ] **T0.1 Verify the 3D model**
+  Download the HRA brain `.glb` (NIH 3D entry 3DPX-020960). Write `scripts/inspect-model.ts` and list every mesh. Check that all 9 v1 structures exist as separate meshes (lobes may be groups of gyri). Record file size and polygon count. Write `models/SOURCE.md`.
+  *Done when:* a list of meshes is saved, each of the 9 structures is matched to meshes or marked missing, and 👤 the owner confirms the model choice. Then update spec §10 from "proposed" to "decided" (or apply the fallback).
+
+- [ ] **T0.2 Set up the project**
+  Create the Vite + React + TypeScript app with ESLint, Prettier, Vitest, Zustand, React Three Fiber and drei (plan §1). Folder layout as in plan §2. Add "How to run" to README.
+  *Done when:* `npm run dev` shows an empty page, and `npm run lint` and `npm test` pass.
+
+- [ ] **T0.3 Automatic deployment**
+  GitHub Actions workflow that builds and publishes to GitHub Pages on every push to `main`.
+  *Done when:* the empty site is live at `https://sona-miskinli.github.io/brain-explorer/`.
+
+## Phase 1: The 3D brain on screen
+
+- [ ] **T1.1 Structure-to-mesh mapping**
+  Create `models/mapping.json` from the T0.1 mesh list.
+  *Done when:* all 9 structures are mapped, and 👤 the owner has seen which gyri make up each lobe.
+
+- [ ] **T1.2 Optimize the model**
+  Write `scripts/optimize-model.ts` (plan §3.4). Output `public/models/brain.glb`.
+  *Done when:* the file is under ~10 MB and small structures still look correct.
+
+- [ ] **T1.3 Show the brain**
+  Load the model in a 3D canvas. Rotate, zoom, pan. Slow auto-rotate until the first interaction. "Reset view" button. Loading message.
+  *Done when:* spec §6.1 works in Chrome.
+
+## Phase 2: Interacting with structures
+
+- [ ] **T2.1 Store**
+  Zustand store with the state from plan §5.1 and a single `select(id)` action.
+  *Done when:* tests cover select, hide/show and explored tracking.
+
+- [ ] **T2.2 Hover**
+  Hovering a mapped structure highlights it and shows its name (spec §6.2).
+  *Done when:* every one of the 9 structures shows the right name on hover; unmapped meshes don't react.
+
+- [ ] **T2.3 Select and focus**
+  Clicking a structure selects it, keeps it highlighted, and smoothly moves the camera to it.
+  *Done when:* works for all 9 structures; clicking empty space clears the selection.
+
+- [ ] **T2.4 Layers**
+  Control to fade/hide the cortex (spec §6.4).
+  *Done when:* with the cortex hidden, thalamus, hippocampus and amygdala can be hovered and selected.
+
+## Phase 3: Content system and content
+
+- [ ] **T3.1 Content schema and checks**
+  Zod schema (plan §4) and Vitest checks (plan §4.3). Add one placeholder structure file to prove it works.
+  *Done when:* a deliberately broken file makes `npm test` fail with a clear message.
+
+- [ ] **T3.2 Evidence labels**
+  A small component showing an evidence label: colored marker + text (spec §7.2).
+  *Done when:* all four labels display, readable without color.
+
+- [ ] **T3.3 Content: whole-brain overview** 👤
+- [ ] **T3.4 Content: frontal lobe** 👤
+- [ ] **T3.5 Content: parietal lobe** 👤
+- [ ] **T3.6 Content: temporal lobe** 👤
+- [ ] **T3.7 Content: occipital lobe** 👤
+- [ ] **T3.8 Content: cerebellum** 👤
+- [ ] **T3.9 Content: brainstem** 👤
+- [ ] **T3.10 Content: thalamus** 👤
+- [ ] **T3.11 Content: hippocampus** 👤
+- [ ] **T3.12 Content: amygdala** 👤
+
+  For each content task, follow plan §4.4: draft only from real, checkable sources → evidence label for every claim → owner reads, asks questions, approves → commit.
+  *Done when:* the file passes `npm test` and 👤 the owner has approved it. Take time here: this is where the learning happens.
+
+## Phase 4: Interface
+
+- [ ] **T4.1 Info panel**
+  Shows all fields from spec §6.3 for the selected structure; overview when nothing is selected.
+  *Done when:* every structure's panel shows name, Latin name, summary, functions with evidence labels, related structures, unknowns and sources.
+
+- [ ] **T4.2 Related structures**
+  Related structures in the info panel are clickable and select that structure.
+  *Done when:* every related link works.
+
+- [ ] **T4.3 Structure list**
+  Grouped list (spec §6.5); clicking selects; explored items marked; hide/show per structure.
+  *Done when:* every structure can be reached from the list.
+
+- [ ] **T4.4 Search**
+  Filters the list by English and Latin names.
+  *Done when:* searching "amygdaloideum" or "amyg" finds the amygdala.
+
+- [ ] **T4.5 Starting hint**
+  Dismissible hint with a link to the hippocampus (spec §6.6).
+  *Done when:* it shows on the first visit only.
+
+- [ ] **T4.6 Progress**
+  "You've explored X of 9 structures", saved in the browser (spec §6.7).
+  *Done when:* the count survives a page reload.
+
+- [ ] **T4.7 About page** 👤
+  Spec §6.8: project, sober principles, evidence legend, model credits and license, medical note, licenses. Mention that the model is mirrored from one hemisphere.
+  *Done when:* 👤 the owner approves the text.
+
+## Phase 5: Finishing v1
+
+- [ ] **T5.1 Keyboard and accessibility pass**
+  *Done when:* the whole app can be used with the keyboard only; contrast is checked.
+
+- [ ] **T5.2 Performance check**
+  *Done when:* spec §8 targets are met on an average laptop.
+
+- [ ] **T5.3 Cross-browser check**
+  *Done when:* everything works in Chrome, Firefox, Safari and Edge.
+
+- [ ] **T5.4 Acceptance review** 👤
+  Go through spec §9 line by line together.
+  *Done when:* every box in spec §9 is ticked.
+
+- [ ] **T5.5 Launch v1** 👤
+  Final README, version tag `v1.0.0`, share the link.

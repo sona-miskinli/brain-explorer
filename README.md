@@ -7,8 +7,10 @@ An interactive 3D website that gives people a **sober, evidence-based understand
 ## Docs
 
 - [`docs/spec.md`](docs/spec.md): what we're building and why (v1)
-- `docs/plan.md`: technical decisions *(coming next)*
-- `docs/tasks.md`: step-by-step work list *(coming next)*
+- [`docs/plan.md`](docs/plan.md): how we're building it (technical decisions)
+- [`docs/tasks.md`](docs/tasks.md): step-by-step work list
+- [`docs/research/`](docs/research/): research notes, e.g. comparing 3D model sources
+- [`CLAUDE.md`](CLAUDE.md): instructions for Claude when working on the project
 
 ## Licenses
 
