@@ -1,0 +1,181 @@
+# Brain Explorer: v1 Specification
+
+> Status: **Draft**. Review and change anything here before building.
+> This file describes **what** we are building and **why**. Technical decisions (the **how**) go in `docs/plan.md`; the step-by-step work list goes in `docs/tasks.md`.
+
+---
+
+## 1. Vision
+
+Brain Explorer is a website that gives people a **sober, evidence-based understanding of the human brain**.
+
+Popular content about the brain is full of myths and hype ("we only use 10% of our brain", "left-brained vs right-brained people"). Brain Explorer explains what science actually knows, is honest about how strong the evidence is, and clearly says what is still unknown.
+
+The centerpiece is an **interactive 3D brain** that visitors explore themselves by clicking on the structures they are curious about.
+
+## 2. Goals for v1
+
+1. A visitor can **rotate, zoom and explore** a realistic 3D model of the human brain in the browser.
+2. A visitor can **click any structure** to learn what it is, what it is involved in, and how strong the evidence for those claims is.
+3. A visitor can **find hidden deep structures** (e.g. hippocampus, amygdala) without getting lost.
+4. Every claim on the site is **labeled by evidence strength** and **backed by a source**.
+5. The site works on **both desktop and mobile**.
+
+## 3. Non-goals for v1 (later versions)
+
+- Guided, ordered tours (the content model must allow adding them later; see §7.3)
+- Interactive experiments (reaction time, memory, illusions)
+- Myth-vs-reality section
+- Long-form guide chapters
+- AI tutor / claim checker
+- User accounts or saving progress across devices
+- Languages other than the first one chosen (see §10)
+
+## 4. Audience
+
+Curious adults and students with **no neuroscience background**. Text must be understandable without prior knowledge; technical terms are explained the first time they appear.
+
+## 5. Core principles ("sober" rules)
+
+These rules apply to every piece of content, in v1 and beyond:
+
+1. **Every claim has a source.** Prefer textbooks and review papers over news articles or blogs.
+2. **Every claim has an evidence level** (see §7.2).
+3. **Every structure has a "What we don't know" note.**
+4. **No "one region = one function" oversimplification.** Structures are described as being *involved in* functions, working together with other structures in networks.
+5. **Educational, not medical.** The site carries a visible note that it does not give medical advice.
+6. **Model accuracy matters.** The 3D model comes from a real anatomical source, credited on the site, not an artist's guess.
+
+## 6. Features
+
+### 6.1 3D viewer
+- Shows the whole brain on load, slowly rotating until the user interacts.
+- Rotate (drag), zoom (scroll / pinch), pan.
+- A "reset view" button returns to the starting position.
+- Each structure is a separate, selectable part.
+
+### 6.2 Hover labels
+- On desktop, hovering over a structure highlights it and shows its name.
+- On touch devices, the first tap shows the name; a tap on the label (or a second tap) opens the info panel.
+
+### 6.3 Info panel
+Opens when a structure is selected. Shows:
+- Name (plus the common alternative name, if any)
+- Short description (2–4 sentences, plain language)
+- "Involved in": a list of functions, **each with its evidence label**
+- "Works closely with": related structures, each clickable
+- "What we don't know"
+- Sources
+
+The selected structure stays highlighted; the camera smoothly turns to face it.
+
+### 6.4 Layers / revealing deep structures
+- A control to **fade or hide the outer cortex** so deep structures become visible and clickable.
+- Individual structures can be hidden/shown from the structure list (§6.5).
+
+### 6.5 Structure list and search
+- A side panel (a drawer on mobile) listing all structures, grouped (e.g. "Lobes", "Deep structures", "Hindbrain").
+- A search box filters the list as you type.
+- Clicking a list item selects the structure exactly as clicking it in 3D does: highlight, camera move, info panel.
+- Explored structures are marked in the list.
+
+### 6.6 Starting hints
+- First-time visitors see a short, dismissible hint, e.g. *"Click any part of the brain to learn about it. Not sure where to start? Try the hippocampus."*
+- The hint's suggested structure links directly to that structure.
+
+### 6.7 Progress
+- A small indicator: "You've explored X of N structures."
+- Stored only in the visitor's browser (no account). Losing it is acceptable.
+
+### 6.8 About / credits page
+- What the project is and its "sober" principles
+- Evidence-level legend
+- Credits and license for the 3D model source
+- "Not medical advice" note
+- Licenses for code and content
+
+## 7. Content
+
+### 7.1 Structures in v1
+
+| # | Structure | Group |
+|---|-----------|-------|
+| 1 | Frontal lobe | Lobes |
+| 2 | Parietal lobe | Lobes |
+| 3 | Temporal lobe | Lobes |
+| 4 | Occipital lobe | Lobes |
+| 5 | Cerebellum | Hindbrain |
+| 6 | Brainstem | Hindbrain |
+| 7 | Thalamus | Deep structures |
+| 8 | Hippocampus | Deep structures |
+| 9 | Amygdala | Deep structures |
+
+Plus a **whole-brain overview** entry shown when nothing is selected.
+
+### 7.2 Evidence levels
+
+| Label | Meaning |
+|-------|---------|
+| 🟢 Well established | Consistent findings across many studies and methods; textbook consensus |
+| 🟡 Supported, still debated | Good evidence, but details or interpretation are actively debated |
+| 🟠 Early or weak evidence | Few studies, small samples, or mostly indirect evidence |
+| 🔴 Myth | Contradicted by the evidence |
+
+Colors must never be the only signal: every label also shows its text.
+
+### 7.3 Content format
+
+All content lives in data files under `content/structures/`, **one file per structure**, separate from the code. Adding or editing a structure must never require changing code.
+
+Each structure file contains:
+
+| Field | Description |
+|-------|-------------|
+| `id` | Unique ID, e.g. `hippocampus` |
+| `name` | Display name |
+| `altNames` | Other common names (optional) |
+| `group` | Group in the structure list |
+| `meshIds` | Name(s) of the matching part(s) in the 3D model |
+| `summary` | 2–4 sentence plain-language description |
+| `involvedIn` | List of `{ function, evidence, sourceIds }` |
+| `relatedStructures` | List of structure `id`s |
+| `unknowns` | "What we don't know" text |
+| `sources` | List of `{ id, citation, url }` |
+
+A future guided tour will simply be an ordered list of structure `id`s, using the same files.
+
+## 8. Non-functional requirements
+
+- **Performance:** first view interactive within ~5 seconds on a mid-range phone on 4G. The model must be optimized (reduced polygons, compressed) for this.
+- **Smoothness:** rotation feels smooth (target ~60 fps on desktop, ~30 fps on mid-range phones).
+- **Accessibility:** structure list and info panel are usable with keyboard only; text meets contrast standards; the list offers a non-3D way to reach all content.
+- **Browsers:** current versions of Chrome, Safari, Firefox, Edge; iOS Safari and Android Chrome.
+- **Hosting:** static website (no server required for v1).
+
+## 9. Acceptance criteria (v1 is done when…)
+
+- [ ] The 3D brain loads and can be rotated, zoomed and reset on desktop and mobile.
+- [ ] All 9 structures can be selected both by clicking in 3D and from the list.
+- [ ] Hippocampus, amygdala and thalamus can be revealed and selected using the layer control.
+- [ ] Every structure's info panel shows all fields from §6.3.
+- [ ] Every `involvedIn` item has an evidence label and at least one source.
+- [ ] Related structures in the info panel are clickable and select that structure.
+- [ ] Search filters the list correctly.
+- [ ] Progress indicator updates and survives a page reload.
+- [ ] About/credits page exists with model credit, licenses and the medical note.
+- [ ] Meets the performance target in §8 on at least one real mid-range phone.
+
+## 10. Open questions
+
+1. **3D model source:** Z-Anatomy, BodyParts3D, or another? Must check: anatomical accuracy, separate meshes for all 9 structures, file size, license terms.
+2. **Framework:** plain Three.js, or React + React Three Fiber? (Decide in `plan.md`.)
+3. **Site language(s):** English only for v1, or another language as well?
+4. **Content format:** JSON, YAML, or Markdown with front matter?
+5. **Project name / domain:** keep "Brain Explorer" or choose another name?
+6. **Hosting:** GitHub Pages, Netlify, Vercel or other?
+
+## 11. Licenses (planned)
+
+- **Code:** MIT (see `LICENSE`)
+- **Written content** (`content/`): CC BY 4.0 (to confirm)
+- **3D model** (`models/`): whatever the chosen source requires, with credit (to confirm once §10.1 is decided)
