@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Original (unoptimized) 3D model downloads; see models/SOURCE.md for how to get them
 models/original/
+
+# Local Claude Code settings (preview launch config etc.)
+.claude/

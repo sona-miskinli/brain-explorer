@@ -4,6 +4,22 @@ An interactive 3D website that gives people a **sober, evidence-based understand
 
 🚧 Early stage: the project is being built with spec-driven development.
 
+## How to run
+
+You need [Node.js](https://nodejs.org/) 22.12 or newer (version 24 LTS recommended).
+
+```sh
+npm install       # install dependencies (once, and after pulling changes to package.json)
+npm run dev       # run the site locally, then open http://localhost:5173
+npm test          # run the tests
+npm run lint      # check code quality (ESLint) and formatting (Prettier)
+npm run format    # fix formatting automatically
+npm run build     # build the production site into dist/
+npm run preview   # serve the production build locally
+```
+
+To work with the 3D model, see [`models/SOURCE.md`](models/SOURCE.md) for how to download the original file, then run `npm run model:inspect` to list its meshes.
+
 ## Docs
 
 - [`docs/spec.md`](docs/spec.md): what we're building and why (v1)

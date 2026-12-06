@@ -88,7 +88,12 @@ const summary = [
   `Triangles (polygons): ${fmt(totalTriangles)}`,
   `Vertices: ${fmt(totalVertices)}`,
   `Whole model size (x × y × z): ${mm(sceneBox.size).join(' × ')} mm`,
-  `Extensions used: ${root.listExtensionsUsed().map((e) => e.extensionName).join(', ') || 'none'}`,
+  `Extensions used: ${
+    root
+      .listExtensionsUsed()
+      .map((e) => e.extensionName)
+      .join(', ') || 'none'
+  }`,
   nonTriangle.length ? `Non-triangle primitives in: ${nonTriangle.join(', ')}` : '',
 ].filter(Boolean);
 

@@ -15,9 +15,10 @@
   *Done when:* a list of meshes is saved, each of the 9 structures is matched to meshes or marked missing, and 👤 the owner confirms the model choice. Then update spec §10 from "proposed" to "decided" (or apply the fallback).
   > *Note:* HRA brain v1.3 confirmed. 283 meshes (141 per side + optic chiasm), 11.4 MB, 656k triangles. The model is a parcellation: thalamus and amygdala are a "rest" mesh plus separate nucleus meshes, so every structure is a group of meshes. Three cortex meshes (`frontal_pole`, `frontomarginal_gyrus`, `perirhinal_gyrus...`) are not where their names say; proposal for T1.1: leave them unmapped. See `docs/research/hra-model-check.md`.
 
-- [ ] **T0.2 Set up the project**
+- [x] **T0.2 Set up the project**
   Create the Vite + React + TypeScript app with ESLint, Prettier, Vitest, Zustand, React Three Fiber and drei (plan §1). Folder layout as in plan §2. Add "How to run" to README.
   *Done when:* `npm run dev` shows an empty page, and `npm run lint` and `npm test` pass.
+  > *Note:* Vite 8 + React 19 + TypeScript 6.0 (strict). TypeScript 7 is out, but `typescript-eslint` doesn't support it yet, so we stay on 6.0 to keep ESLint as planned (the Vite template now ships oxlint instead). One smoke test renders the page; Prettier skips Markdown so hand-written docs keep their layout. Three.js, React Three Fiber, drei and Zustand are installed but not used yet.
 
 - [ ] **T0.3 Automatic deployment**
   GitHub Actions workflow that builds and publishes to GitHub Pages on every push to `main`.

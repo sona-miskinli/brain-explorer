@@ -1,0 +1,8 @@
+dist
+node_modules
+package-lock.json
+models/original
+public/models
+
+# Docs and notes are written by hand; Prettier would re-align their tables.
+*.md
