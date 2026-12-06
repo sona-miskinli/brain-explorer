@@ -176,7 +176,7 @@ A future guided tour will simply be an ordered list of structure `id`s, using th
 ### Decided
 - **Language:** English only for v1, with Latin anatomical names shown alongside (§4).
 - **Platform:** desktop browsers first; mobile and a mobile app in later versions (§3).
-- **3D model source (proposed):** the Human Reference Atlas (HRA) brain, built from the Allen Human Reference Atlas, CC BY 4.0. Backup: Z-Anatomy / BodyParts3D. See `docs/research/3d-model-sources.md`. **Confirmed only after the first technical task checks that all 9 structures are present and usable.**
+- **3D model source:** the Human Reference Atlas (HRA) *3D Reference Organ for Brain, Male* v1.3, built from the Allen Human Reference Atlas, CC BY 4.0. All 9 structures are present as separate meshes (checked in task T0.1, confirmed by the owner 2026-12-06). Details: `models/SOURCE.md` and `docs/research/hra-model-check.md`. Backup if ever needed: BodyParts3D (CC BY 4.0).
 
 - **Framework, content format, hosting:** React + React Three Fiber, JSON content files, GitHub Pages. See `docs/plan.md` §9.
 
@@ -187,4 +187,4 @@ A future guided tour will simply be an ordered list of structure `id`s, using th
 
 - **Code:** MIT (see `LICENSE`)
 - **Written content** (`content/`): CC BY 4.0 (to confirm)
-- **3D model** (`models/`): CC BY 4.0 if the HRA brain is confirmed, with credit to the HRA / HuBMAP and the Allen Institute
+- **3D model** (`models/`): CC BY 4.0, with credit to the HRA / HuBMAP and the Allen Institute (credit line in `models/SOURCE.md`)

@@ -16,6 +16,6 @@ An interactive 3D website that gives people a **sober, evidence-based understand
 
 - **Code:** MIT (see [`LICENSE`](LICENSE))
 - **Written content** (`content/`): CC BY 4.0 *(to confirm)*
-- **3D model** (`models/`): license of the chosen anatomical source, with credit *(to confirm)*
+- **3D model** (`models/`): CC BY 4.0, from the Human Reference Atlas (HuBMAP / NIH), based on the Allen Human Reference Atlas. See [`models/SOURCE.md`](models/SOURCE.md)
 
 *Educational project. Not medical advice.*
