@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "model:inspect": "tsx scripts/inspect-model.ts"
+    "model:inspect": "tsx scripts/inspect-model.ts",
+    "model:preview": "tsx scripts/render-mapping.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

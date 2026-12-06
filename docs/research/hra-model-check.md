@@ -48,6 +48,8 @@ We don't know if the names or the shapes are wrong, and we must not edit anatomy
 
 ## Open questions for T1.1
 
+> Answered in [`models/mapping.md`](../../models/mapping.md) (decisions 3–8).
+
 - Does `white_matter_of_hindbrain` belong to the cerebellum? In the side views it sits mostly inside the cerebellum (cerebellar white matter), but the name suggests it may include some brainstem white matter.
 - Cerebellar peduncles (superior, middle, inferior): the "stalks" that connect the cerebellum and brainstem. Which structure do they belong to, or neither?
 - Habenula (`habenular_nuclei`) and subthalamic nucleus (`subthalamic_nucleus`) sit next to the thalamus but are not part of it (epithalamus and subthalamus). Proposal: leave them out.
