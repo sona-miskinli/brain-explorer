@@ -4,6 +4,6 @@ import App from '../src/App.tsx';
 
 describe('App', () => {
   it('renders the site title', () => {
-    expect(renderToString(<App />)).toContain('Brain Explorer');
+    expect(renderToString(<App />)).toContain('Cerebrum homo');
   });
 });

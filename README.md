@@ -1,4 +1,4 @@
-# brain-explorer
+# Cerebrum homo
 
 An interactive 3D website that gives people a **sober, evidence-based understanding of the human brain**. Visitors explore a realistic 3D brain by clicking on the structures they're curious about; every claim is labeled by how strong the evidence is and backed by a source.
 
@@ -15,7 +15,7 @@ npm test          # run the tests
 npm run lint      # check code quality (ESLint) and formatting (Prettier)
 npm run format    # fix formatting automatically
 npm run build     # build the production site into dist/
-npm run preview   # serve the production build at http://localhost:4173/brain-explorer/
+npm run preview   # serve the production build at http://localhost:4173/cerebrum-homo/
 ```
 
 > Known issue: with Vite 8.4.1, `npm run preview` answers browsers' script requests with "404 Not Found", so the page stays blank. The build itself is fine (it works on GitHub Pages); use `npm run dev` for local work.
@@ -25,7 +25,7 @@ To work with the 3D model, see [`models/SOURCE.md`](models/SOURCE.md) for how to
 ## Deployment
 
 Every push to `main` is checked (lint, tests), built and published to GitHub Pages by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
-**https://sona-miskinli.github.io/brain-explorer/**
+**https://sona-miskinli.github.io/cerebrum-homo/**
 
 Pull requests run the same checks and build, but don't publish.
 
