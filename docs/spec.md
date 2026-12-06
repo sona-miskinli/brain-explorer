@@ -19,7 +19,7 @@ The centerpiece is an **interactive 3D brain** that visitors explore themselves 
 2. A visitor can **click any structure** to learn what it is, what it is involved in, and how strong the evidence for those claims is.
 3. A visitor can **find hidden deep structures** (e.g. hippocampus, amygdala) without getting lost.
 4. Every claim on the site is **labeled by evidence strength** and **backed by a source**.
-5. The site works on **both desktop and mobile**.
+5. The site works well in **desktop browsers**. Mobile comes in a later version (see §3).
 
 ## 3. Non-goals for v1 (later versions)
 
@@ -29,11 +29,14 @@ The centerpiece is an **interactive 3D brain** that visitors explore themselves 
 - Long-form guide chapters
 - AI tutor / claim checker
 - User accounts or saving progress across devices
-- Languages other than the first one chosen (see §10)
+- Mobile-optimized experience and a mobile app (planned for a later version; v1 should still not break badly on a phone, but it is not designed or tested for one)
+- Languages other than English
 
 ## 4. Audience
 
 Curious adults and students with **no neuroscience background**. Text must be understandable without prior knowledge; technical terms are explained the first time they appear.
+
+**Language:** the site is in **English**. Structures also show their **Latin anatomical name** (e.g. *Corpus amygdaloideum* for the amygdala), because Latin names are the standard in anatomy and biology and help visitors connect the site to textbooks.
 
 ## 5. Core principles ("sober" rules)
 
@@ -55,12 +58,11 @@ These rules apply to every piece of content, in v1 and beyond:
 - Each structure is a separate, selectable part.
 
 ### 6.2 Hover labels
-- On desktop, hovering over a structure highlights it and shows its name.
-- On touch devices, the first tap shows the name; a tap on the label (or a second tap) opens the info panel.
+- Hovering over a structure highlights it and shows its name.
 
 ### 6.3 Info panel
 Opens when a structure is selected. Shows:
-- Name (plus the common alternative name, if any)
+- Name, Latin name, and common alternative names (if any)
 - Short description (2–4 sentences, plain language)
 - "Involved in": a list of functions, **each with its evidence label**
 - "Works closely with": related structures, each clickable
@@ -74,8 +76,8 @@ The selected structure stays highlighted; the camera smoothly turns to face it.
 - Individual structures can be hidden/shown from the structure list (§6.5).
 
 ### 6.5 Structure list and search
-- A side panel (a drawer on mobile) listing all structures, grouped (e.g. "Lobes", "Deep structures", "Hindbrain").
-- A search box filters the list as you type.
+- A side panel listing all structures, grouped (e.g. "Lobes", "Deep structures", "Hindbrain").
+- A search box filters the list as you type, matching both English and Latin names.
 - Clicking a list item selects the structure exactly as clicking it in 3D does: highlight, camera move, info panel.
 - Explored structures are marked in the list.
 
@@ -98,17 +100,19 @@ The selected structure stays highlighted; the camera smoothly turns to face it.
 
 ### 7.1 Structures in v1
 
-| # | Structure | Group |
-|---|-----------|-------|
-| 1 | Frontal lobe | Lobes |
-| 2 | Parietal lobe | Lobes |
-| 3 | Temporal lobe | Lobes |
-| 4 | Occipital lobe | Lobes |
-| 5 | Cerebellum | Hindbrain |
-| 6 | Brainstem | Hindbrain |
-| 7 | Thalamus | Deep structures |
-| 8 | Hippocampus | Deep structures |
-| 9 | Amygdala | Deep structures |
+| # | Structure | Latin name | Group |
+|---|-----------|------------|-------|
+| 1 | Frontal lobe | Lobus frontalis | Lobes |
+| 2 | Parietal lobe | Lobus parietalis | Lobes |
+| 3 | Temporal lobe | Lobus temporalis | Lobes |
+| 4 | Occipital lobe | Lobus occipitalis | Lobes |
+| 5 | Cerebellum | Cerebellum | Hindbrain |
+| 6 | Brainstem | Truncus encephali | Hindbrain |
+| 7 | Thalamus | Thalamus | Deep structures |
+| 8 | Hippocampus | Hippocampus | Deep structures |
+| 9 | Amygdala | Corpus amygdaloideum | Deep structures |
+
+Latin names follow *Terminologia Anatomica*, the international standard for anatomical terms.
 
 Plus a **whole-brain overview** entry shown when nothing is selected.
 
@@ -132,10 +136,11 @@ Each structure file contains:
 | Field | Description |
 |-------|-------------|
 | `id` | Unique ID, e.g. `hippocampus` |
-| `name` | Display name |
+| `name` | Display name (English) |
+| `latinName` | Latin anatomical name |
 | `altNames` | Other common names (optional) |
 | `group` | Group in the structure list |
-| `meshIds` | Name(s) of the matching part(s) in the 3D model |
+| `meshIds` | Name(s) of the matching part(s) in the 3D model (a lobe may be made of several gyrus meshes) |
 | `summary` | 2–4 sentence plain-language description |
 | `involvedIn` | List of `{ function, evidence, sourceIds }` |
 | `relatedStructures` | List of structure `id`s |
@@ -146,36 +151,41 @@ A future guided tour will simply be an ordered list of structure `id`s, using th
 
 ## 8. Non-functional requirements
 
-- **Performance:** first view interactive within ~5 seconds on a mid-range phone on 4G. The model must be optimized (reduced polygons, compressed) for this.
-- **Smoothness:** rotation feels smooth (target ~60 fps on desktop, ~30 fps on mid-range phones).
+- **Performance:** first view interactive within ~5 seconds on an average laptop on a normal home connection. The model is optimized (reduced polygons, compressed) anyway, which also prepares it for mobile later.
+- **Smoothness:** rotation feels smooth (target ~60 fps on an average laptop).
 - **Accessibility:** structure list and info panel are usable with keyboard only; text meets contrast standards; the list offers a non-3D way to reach all content.
-- **Browsers:** current versions of Chrome, Safari, Firefox, Edge; iOS Safari and Android Chrome.
+- **Browsers:** current desktop versions of Chrome, Safari, Firefox and Edge.
+- **Screen sizes:** designed for screens 1280 px wide and up; smaller screens should remain usable but are not optimized in v1.
 - **Hosting:** static website (no server required for v1).
 
 ## 9. Acceptance criteria (v1 is done when…)
 
-- [ ] The 3D brain loads and can be rotated, zoomed and reset on desktop and mobile.
+- [ ] The 3D brain loads and can be rotated, zoomed and reset in all four desktop browsers.
 - [ ] All 9 structures can be selected both by clicking in 3D and from the list.
 - [ ] Hippocampus, amygdala and thalamus can be revealed and selected using the layer control.
-- [ ] Every structure's info panel shows all fields from §6.3.
+- [ ] Every structure's info panel shows all fields from §6.3, including its Latin name.
 - [ ] Every `involvedIn` item has an evidence label and at least one source.
 - [ ] Related structures in the info panel are clickable and select that structure.
 - [ ] Search filters the list correctly.
 - [ ] Progress indicator updates and survives a page reload.
 - [ ] About/credits page exists with model credit, licenses and the medical note.
-- [ ] Meets the performance target in §8 on at least one real mid-range phone.
+- [ ] Meets the performance target in §8 on an average laptop.
 
-## 10. Open questions
+## 10. Decisions and open questions
 
-1. **3D model source:** Z-Anatomy, BodyParts3D, or another? Must check: anatomical accuracy, separate meshes for all 9 structures, file size, license terms.
-2. **Framework:** plain Three.js, or React + React Three Fiber? (Decide in `plan.md`.)
-3. **Site language(s):** English only for v1, or another language as well?
-4. **Content format:** JSON, YAML, or Markdown with front matter?
-5. **Project name / domain:** keep "Brain Explorer" or choose another name?
-6. **Hosting:** GitHub Pages, Netlify, Vercel or other?
+### Decided
+- **Language:** English only for v1, with Latin anatomical names shown alongside (§4).
+- **Platform:** desktop browsers first; mobile and a mobile app in later versions (§3).
+- **3D model source (proposed):** the Human Reference Atlas (HRA) brain, built from the Allen Human Reference Atlas, CC BY 4.0. Backup: Z-Anatomy / BodyParts3D. See `docs/research/3d-model-sources.md`. **Confirmed only after the first technical task checks that all 9 structures are present and usable.**
+
+### Still open
+1. **Framework:** plain Three.js, or React + React Three Fiber? (Decide in `plan.md`.)
+2. **Content format:** JSON, YAML, or Markdown with front matter?
+3. **Project name / domain:** keep "Brain Explorer" or choose another name?
+4. **Hosting:** GitHub Pages, Netlify, Vercel or other?
 
 ## 11. Licenses (planned)
 
 - **Code:** MIT (see `LICENSE`)
 - **Written content** (`content/`): CC BY 4.0 (to confirm)
-- **3D model** (`models/`): whatever the chosen source requires, with credit (to confirm once §10.1 is decided)
+- **3D model** (`models/`): CC BY 4.0 if the HRA brain is confirmed, with credit to the HRA / HuBMAP and the Allen Institute
