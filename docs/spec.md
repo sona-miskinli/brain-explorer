@@ -1,4 +1,4 @@
-# Brain Explorer: v1 Specification
+# Cerebrum homo: v1 Specification
 
 > Status: **Draft**. Review and change anything here before building.
 > This file describes **what** we are building and **why**. Technical decisions (the **how**) go in `docs/plan.md`; the step-by-step work list goes in `docs/tasks.md`.
@@ -7,9 +7,9 @@
 
 ## 1. Vision
 
-Brain Explorer is a website that gives people a **sober, evidence-based understanding of the human brain**.
+Cerebrum homo is a website that gives people a **sober, evidence-based understanding of the human brain**.
 
-Popular content about the brain is full of myths and hype ("we only use 10% of our brain", "left-brained vs right-brained people"). Brain Explorer explains what science actually knows, is honest about how strong the evidence is, and clearly says what is still unknown.
+Popular content about the brain is full of myths and hype ("we only use 10% of our brain", "left-brained vs right-brained people"). Cerebrum homo explains what science actually knows, is honest about how strong the evidence is, and clearly says what is still unknown.
 
 The centerpiece is an **interactive 3D brain** that visitors explore themselves by clicking on the structures they are curious about.
 
@@ -178,10 +178,12 @@ A future guided tour will simply be an ordered list of structure `id`s, using th
 - **Platform:** desktop browsers first; mobile and a mobile app in later versions (§3).
 - **3D model source:** the Human Reference Atlas (HRA) *3D Reference Organ for Brain, Male* v1.3, built from the Allen Human Reference Atlas, CC BY 4.0. All 9 structures are present as separate meshes (checked in task T0.1, confirmed by the owner 2026-12-06). Details: `models/SOURCE.md` and `docs/research/hra-model-check.md`. Backup if ever needed: BodyParts3D (CC BY 4.0).
 
+- **Project name:** "Cerebrum homo" (chosen by the owner 2026-12-06, replacing the working name "Brain Explorer"). Site: `https://sona-miskinli.github.io/cerebrum-homo/`.
+
 - **Framework, content format, hosting:** React + React Three Fiber, JSON content files, GitHub Pages. See `docs/plan.md` §9.
 
 ### Still open
-1. **Project name / domain:** keep "Brain Explorer" or choose another name? (Can be decided any time before launch.)
+Nothing at the moment. (A custom domain can still be added later.)
 
 ## 11. Licenses (planned)
 

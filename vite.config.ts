@@ -4,9 +4,9 @@ import { defineConfig } from 'vitest/config';
 // https://vite.dev/config/ and https://vitest.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  // GitHub Pages serves the site from https://sona-miskinli.github.io/brain-explorer/,
+  // GitHub Pages serves the site from https://sona-miskinli.github.io/cerebrum-homo/,
   // so the production build needs that sub-path. The dev server stays at the root.
-  base: command === 'build' ? '/brain-explorer/' : '/',
+  base: command === 'build' ? '/cerebrum-homo/' : '/',
   test: {
     include: ['tests/**/*.test.{ts,tsx}'],
   },

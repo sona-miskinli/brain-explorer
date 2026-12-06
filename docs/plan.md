@@ -1,4 +1,4 @@
-# Brain Explorer: v1 Technical Plan
+# Cerebrum homo: v1 Technical Plan
 
 > Status: **Draft**. This file describes **how** we build what `docs/spec.md` describes.
 > If something here conflicts with the spec, the spec wins, and this plan gets fixed.
@@ -26,7 +26,7 @@
 ## 2. Project structure
 
 ```
-brain-explorer/
+cerebrum-homo/
 ├── CLAUDE.md                  ← instructions for Claude sessions
 ├── README.md
 ├── docs/
@@ -149,7 +149,7 @@ Selecting from the 3D view, the list, search, a related-structure link or the hi
 ### 5.3 UI layout (desktop)
 ```
 ┌─────────────────────────────────────────────────────────┐
-│ Brain Explorer          [progress: 3 / 9]     [About]   │
+│ Cerebrum homo          [progress: 3 / 9]     [About]   │
 ├───────────────┬───────────────────────┬─────────────────┤
 │ Search        │                       │ Info panel      │
 │ Structure list│      3D brain         │ (when something │
@@ -173,7 +173,7 @@ Selecting from the 3D view, the list, search, a related-structure link or the hi
 ## 7. Deployment
 
 - A GitHub Actions workflow builds the site and publishes it to GitHub Pages on every push to `main`.
-- Site address: `https://sona-miskinli.github.io/brain-explorer/` (a custom domain can be added later).
+- Site address: `https://sona-miskinli.github.io/cerebrum-homo/` (a custom domain can be added later).
 
 ## 8. Risks and how we handle them
 
@@ -190,4 +190,4 @@ Selecting from the 3D view, the list, search, a related-structure link or the hi
 - **Framework:** React + React Three Fiber (§1)
 - **Content format:** JSON (§4.1)
 - **Hosting:** GitHub Pages (§7)
-- **Project name:** stays "Brain Explorer" for now; can change any time before launch
+- **Project name:** "Cerebrum homo" (chosen by the owner 2026-12-06; the project was first called "Brain Explorer")

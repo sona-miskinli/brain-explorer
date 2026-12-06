@@ -1,4 +1,4 @@
-# Brain Explorer: v1 Tasks
+# Cerebrum homo: v1 Tasks
 
 > Work through these **in order**, one task at a time. Each task is small enough to finish and check in one session.
 > When a task is done: tick its box, commit, and note anything important under it.
@@ -22,8 +22,8 @@
 
 - [x] **T0.3 Automatic deployment**
   GitHub Actions workflow that builds and publishes to GitHub Pages on every push to `main`.
-  *Done when:* the empty site is live at `https://sona-miskinli.github.io/brain-explorer/`.
-  > *Note:* Workflow `.github/workflows/deploy.yml` runs lint, tests and build on every PR and push to `main`; only pushes to `main` publish. Pages source is set to "GitHub Actions". Production builds use base `/brain-explorer/`. Added `.gitattributes` (LF everywhere) because Windows checkouts with CRLF broke the Prettier check. Vite 8.4.1's `npm run preview` 404s on browser script requests; use `npm run dev` locally.
+  *Done when:* the empty site is live at `https://sona-miskinli.github.io/cerebrum-homo/`.
+  > *Note:* Workflow `.github/workflows/deploy.yml` runs lint, tests and build on every PR and push to `main`; only pushes to `main` publish. Pages source is set to "GitHub Actions". Production builds use base `/cerebrum-homo/`. Added `.gitattributes` (LF everywhere) because Windows checkouts with CRLF broke the Prettier check. Vite 8.4.1's `npm run preview` 404s on browser script requests; use `npm run dev` locally.
 
 ## Phase 1: The 3D brain on screen
 

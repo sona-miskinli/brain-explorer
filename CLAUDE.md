@@ -4,7 +4,7 @@ Instructions for Claude when working on this repository.
 
 ## The project
 
-**Brain Explorer** is a website that gives people a **sober, evidence-based understanding of the human brain**. Visitors explore an interactive 3D brain by clicking on structures; every claim is labeled by evidence strength and backed by a real source.
+**Cerebrum homo** is a website that gives people a **sober, evidence-based understanding of the human brain**. Visitors explore an interactive 3D brain by clicking on structures; every claim is labeled by evidence strength and backed by a real source.
 
 ## Before you start any work
 

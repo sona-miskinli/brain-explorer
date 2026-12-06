@@ -2,7 +2,7 @@
 export default function App() {
   return (
     <main>
-      <h1>Brain Explorer</h1>
+      <h1>Cerebrum homo</h1>
     </main>
   );
 }
