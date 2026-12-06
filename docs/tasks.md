@@ -20,9 +20,10 @@
   *Done when:* `npm run dev` shows an empty page, and `npm run lint` and `npm test` pass.
   > *Note:* Vite 8 + React 19 + TypeScript 6.0 (strict). TypeScript 7 is out, but `typescript-eslint` doesn't support it yet, so we stay on 6.0 to keep ESLint as planned (the Vite template now ships oxlint instead). One smoke test renders the page; Prettier skips Markdown so hand-written docs keep their layout. Three.js, React Three Fiber, drei and Zustand are installed but not used yet.
 
-- [ ] **T0.3 Automatic deployment**
+- [x] **T0.3 Automatic deployment**
   GitHub Actions workflow that builds and publishes to GitHub Pages on every push to `main`.
   *Done when:* the empty site is live at `https://sona-miskinli.github.io/brain-explorer/`.
+  > *Note:* Workflow `.github/workflows/deploy.yml` runs lint, tests and build on every PR and push to `main`; only pushes to `main` publish. Pages source is set to "GitHub Actions". Production builds use base `/brain-explorer/`. Added `.gitattributes` (LF everywhere) because Windows checkouts with CRLF broke the Prettier check. Vite 8.4.1's `npm run preview` 404s on browser script requests; use `npm run dev` locally.
 
 ## Phase 1: The 3D brain on screen
 

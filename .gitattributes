@@ -1,0 +1,8 @@
+# Always use LF line endings in the working copy, on every OS.
+# (Prettier expects LF; without this, Git on Windows checks files out with CRLF.)
+* text=auto eol=lf
+
+# Binary files: never touch
+*.glb binary
+*.png binary
+*.jpg binary
