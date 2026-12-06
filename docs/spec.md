@@ -178,11 +178,10 @@ A future guided tour will simply be an ordered list of structure `id`s, using th
 - **Platform:** desktop browsers first; mobile and a mobile app in later versions (§3).
 - **3D model source (proposed):** the Human Reference Atlas (HRA) brain, built from the Allen Human Reference Atlas, CC BY 4.0. Backup: Z-Anatomy / BodyParts3D. See `docs/research/3d-model-sources.md`. **Confirmed only after the first technical task checks that all 9 structures are present and usable.**
 
+- **Framework, content format, hosting:** React + React Three Fiber, JSON content files, GitHub Pages. See `docs/plan.md` §9.
+
 ### Still open
-1. **Framework:** plain Three.js, or React + React Three Fiber? (Decide in `plan.md`.)
-2. **Content format:** JSON, YAML, or Markdown with front matter?
-3. **Project name / domain:** keep "Brain Explorer" or choose another name?
-4. **Hosting:** GitHub Pages, Netlify, Vercel or other?
+1. **Project name / domain:** keep "Brain Explorer" or choose another name? (Can be decided any time before launch.)
 
 ## 11. Licenses (planned)
 
