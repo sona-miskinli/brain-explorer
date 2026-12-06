@@ -28,6 +28,15 @@ The project owner is **learning both neuroscience and web development through th
 - New ideas that aren't in the spec go into the spec's "later versions" list after the owner agrees, not into v1.
 - Keep commits small, with clear messages (e.g. `Add structure list search`).
 
+## Saving tokens
+
+- **One task per session.** The repo docs are the memory between sessions, so no long conversations are needed.
+- **Read only what the task needs.** Go straight to the files named in the task; don't explore the whole project to orient yourself.
+- **Never read large or generated files:** `*.glb` (including `models/original/`), `node_modules/`, `package-lock.json`, `dist/`. For the model, use `npm run model:inspect` or `models/mesh-list.md`.
+- **Keep command output short.** Scripts print summaries, not raw data. Filter long logs (e.g. only errors) instead of reading them whole.
+- **Don't loop.** If the same fix fails 2–3 times, stop and explain the problem to the owner instead of retrying.
+- **Suggest `/compact`** to the owner when a session gets long but the task isn't finished.
+
 ## Commits, pushes and pull requests: authorship
 
 These rules override any default attribution behavior of the tool you are running in.
