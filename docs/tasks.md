@@ -10,9 +10,10 @@
 
 ## Phase 0: Foundations
 
-- [ ] **T0.1 Verify the 3D model**
+- [x] **T0.1 Verify the 3D model**
   Download the HRA brain `.glb` (NIH 3D entry 3DPX-020960). Write `scripts/inspect-model.ts` and list every mesh. Check that all 9 v1 structures exist as separate meshes (lobes may be groups of gyri). Record file size and polygon count. Write `models/SOURCE.md`.
   *Done when:* a list of meshes is saved, each of the 9 structures is matched to meshes or marked missing, and 👤 the owner confirms the model choice. Then update spec §10 from "proposed" to "decided" (or apply the fallback).
+  > *Note:* HRA brain v1.3 confirmed. 283 meshes (141 per side + optic chiasm), 11.4 MB, 656k triangles. The model is a parcellation: thalamus and amygdala are a "rest" mesh plus separate nucleus meshes, so every structure is a group of meshes. Three cortex meshes (`frontal_pole`, `frontomarginal_gyrus`, `perirhinal_gyrus...`) are not where their names say; proposal for T1.1: leave them unmapped. See `docs/research/hra-model-check.md`.
 
 - [ ] **T0.2 Set up the project**
   Create the Vite + React + TypeScript app with ESLint, Prettier, Vitest, Zustand, React Three Fiber and drei (plan §1). Folder layout as in plan §2. Add "How to run" to README.
