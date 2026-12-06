@@ -15,10 +15,19 @@ npm test          # run the tests
 npm run lint      # check code quality (ESLint) and formatting (Prettier)
 npm run format    # fix formatting automatically
 npm run build     # build the production site into dist/
-npm run preview   # serve the production build locally
+npm run preview   # serve the production build at http://localhost:4173/brain-explorer/
 ```
 
+> Known issue: with Vite 8.4.1, `npm run preview` answers browsers' script requests with "404 Not Found", so the page stays blank. The build itself is fine (it works on GitHub Pages); use `npm run dev` for local work.
+
 To work with the 3D model, see [`models/SOURCE.md`](models/SOURCE.md) for how to download the original file, then run `npm run model:inspect` to list its meshes.
+
+## Deployment
+
+Every push to `main` is checked (lint, tests), built and published to GitHub Pages by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
+**https://sona-miskinli.github.io/brain-explorer/**
+
+Pull requests run the same checks and build, but don't publish.
 
 ## Docs
 
