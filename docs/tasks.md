@@ -27,9 +27,10 @@
 
 ## Phase 1: The 3D brain on screen
 
-- [ ] **T1.1 Structure-to-mesh mapping**
+- [x] **T1.1 Structure-to-mesh mapping**
   Create `models/mapping.json` from the T0.1 mesh list.
   *Done when:* all 9 structures are mapped, and 👤 the owner has seen which gyri make up each lobe.
+  > *Note:* Approved by the owner 2026-12-06. Lobes follow the Allen atlas ontology (structure graph 16), the same source the model was drawn from. That ontology has six lobes, so the insular and limbic lobes stay unclickable. The three misplaced meshes are left out, `white_matter_of_hindbrain` counts as cerebellum, and the thalamus means the thalamus proper. All decisions and preview pictures are in `models/mapping.md`; `npm run model:preview` redraws the pictures, and `tests/mapping.test.ts` checks the mapping against `models/mesh-list.md`.
 
 - [ ] **T1.2 Optimize the model**
   Write `scripts/optimize-model.ts` (plan §3.4). Output `public/models/brain.glb`.
