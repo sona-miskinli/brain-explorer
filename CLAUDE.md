@@ -69,6 +69,7 @@ npm run lint          # ESLint + Prettier check
 npm run format        # fix formatting with Prettier
 npm run build         # type-check (tsc -b) and build for production into dist/
 npm run model:inspect # list the meshes of models/original/3d-vh-m-allen-brain.glb
+npm run model:preview # draw the model colored by structure (docs/research/mapping-preview/)
 ```
 
 TypeScript is pinned to 6.0 because `typescript-eslint` does not support TypeScript 7 yet. Prettier skips `*.md` files on purpose.
@@ -82,6 +83,6 @@ TypeScript is pinned to 6.0 because `typescript-eslint` does not support TypeScr
 | `docs/tasks.md` | Ordered work list |
 | `docs/research/` | Research notes |
 | `content/structures/*.json` | One content file per brain structure |
-| `models/mapping.json` | Which 3D meshes belong to which structure |
+| `models/mapping.json` | Which 3D meshes belong to which structure (decisions explained in `models/mapping.md`) |
 | `models/SOURCE.md` | Origin, version and license of the 3D model |
 | `public/models/brain.glb` | Optimized model loaded by the site |

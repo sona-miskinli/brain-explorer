@@ -161,3 +161,6 @@ models/original/
 
 # Local Claude Code settings (preview launch config etc.)
 .claude/
+
+# Windows folder settings
+desktop.ini
