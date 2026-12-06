@@ -52,15 +52,17 @@ Vite · React · TypeScript · React Three Fiber + drei · Zustand · Zod · Vit
 
 ## Commands
 
-*(Fill in after task T0.2.)*
+```
+npm install           # install dependencies
+npm run dev           # run the site locally (http://localhost:5173)
+npm test              # run tests (Vitest), including content checks
+npm run lint          # ESLint + Prettier check
+npm run format        # fix formatting with Prettier
+npm run build         # type-check (tsc -b) and build for production into dist/
+npm run model:inspect # list the meshes of models/original/3d-vh-m-allen-brain.glb
+```
 
-```
-npm install       # install dependencies
-npm run dev       # run the site locally
-npm test          # run tests, including content checks
-npm run lint      # check code style
-npm run build     # build for production
-```
+TypeScript is pinned to 6.0 because `typescript-eslint` does not support TypeScript 7 yet. Prettier skips `*.md` files on purpose.
 
 ## Key files
 
