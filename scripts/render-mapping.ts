@@ -3,18 +3,22 @@
  * models/mapping.json, so a person can check the mapping by eye.
  *
  * Usage:
- *   npm run model:preview
+ *   npm run model:preview                                 (the original model)
+ *   npm run model:preview -- <model.glb> <output folder>  (any other version)
  *
- * Writes PNG files to docs/research/mapping-preview/. Never changes the model.
+ * By default reads the original model and writes PNG files to
+ * docs/research/mapping-preview/. Never changes the model.
  * The drawing is a simple software renderer (no browser, no GPU): every
  * triangle is projected flat onto the image and the nearest one wins.
  */
 import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { MeshoptDecoder } from 'meshoptimizer';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { crc32, deflateSync } from 'node:zlib';
 
-const modelPath = 'models/original/3d-vh-m-allen-brain.glb';
-const outDir = 'docs/research/mapping-preview';
+const modelPath = process.argv[2] ?? 'models/original/3d-vh-m-allen-brain.glb';
+const outDir = process.argv[3] ?? 'docs/research/mapping-preview';
 const mapping = JSON.parse(readFileSync('models/mapping.json', 'utf8')) as Record<string, string[]>;
 
 type RGB = [number, number, number];
@@ -70,7 +74,12 @@ const views: View[] = [
 const pixelsPerMm = 4;
 const margin = 12;
 
-const doc = await new NodeIO().read(modelPath);
+// The optimized model is Meshopt-compressed, so the reader needs the decoder.
+await MeshoptDecoder.ready;
+const doc = await new NodeIO()
+  .registerExtensions(ALL_EXTENSIONS)
+  .registerDependencies({ 'meshopt.decoder': MeshoptDecoder })
+  .read(modelPath);
 
 /** All triangles of the model in world space (mm), with their mesh name. */
 interface Tri {

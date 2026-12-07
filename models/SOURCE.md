@@ -54,4 +54,11 @@ The structure-by-structure check for v1 is in [`docs/research/hra-model-check.md
 
 ## Changes we make
 
-None by hand. The web version (`public/models/brain.glb`) is produced only by `scripts/optimize-model.ts` (task T1.2).
+None by hand. The web version (`public/models/brain.glb`) is produced only by `scripts/optimize-model.ts` (`npm run model:optimize`, task T1.2):
+
+- Unused data removed and identical vertices merged.
+- Every mesh simplified on its own, with a shape error of at most **0.5 % of that mesh's size**, so small structures are treated as carefully as big ones. This smooths away the fine "staircase" lines of the original (left over from the MRI slices it was drawn on) and does not add or move any structure.
+- Geometry compressed with **Meshopt** (`EXT_meshopt_compression`). The site must load the file with the Meshopt decoder (drei's `useGLTF` does this by default).
+- All 283 mesh names are kept, so `mapping.json` still applies. `tests/optimized-model.test.ts` checks this.
+
+Result: **1.9 MB** (from 11.4 MB) and **216,271 triangles** (33 % of 656,268). The hippocampus keeps 94 % of its triangles, the amygdala 91 %, the lobes 25–36 %. Pictures of the result, drawn the same way as the mapping pictures, are in [`docs/research/optimized-preview/`](../docs/research/optimized-preview/); compare them with [`docs/research/mapping-preview/`](../docs/research/mapping-preview/).

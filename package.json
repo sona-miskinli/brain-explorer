@@ -15,7 +15,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "model:inspect": "tsx scripts/inspect-model.ts",
-    "model:preview": "tsx scripts/render-mapping.ts"
+    "model:preview": "tsx scripts/render-mapping.ts",
+    "model:optimize": "tsx scripts/optimize-model.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -28,6 +29,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@gltf-transform/core": "^4.2.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -38,6 +41,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
+    "meshoptimizer": "^1.3.0",
     "prettier": "^3.10.2",
     "tsx": "^4.20.0",
     "typescript": "~6.0.0",

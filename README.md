@@ -20,7 +20,7 @@ npm run preview   # serve the production build at http://localhost:4173/cerebrum
 
 > Known issue: with Vite 8.4.1, `npm run preview` answers browsers' script requests with "404 Not Found", so the page stays blank. The build itself is fine (it works on GitHub Pages); use `npm run dev` for local work.
 
-To work with the 3D model, see [`models/SOURCE.md`](models/SOURCE.md) for how to download the original file, then run `npm run model:inspect` to list its meshes.
+To work with the 3D model, see [`models/SOURCE.md`](models/SOURCE.md) for how to download the original file, then run `npm run model:inspect` to list its meshes. `npm run model:optimize` rebuilds the web version, `public/models/brain.glb`.
 
 ## Deployment
 
