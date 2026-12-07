@@ -1,6 +1,6 @@
 import { CameraControls, useProgress } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Suspense, useRef, useState, type RefObject } from 'react';
+import { Suspense, useEffect, useRef, useState, type RefObject } from 'react';
 import { BrainModel } from './BrainModel.tsx';
 
 /**
@@ -38,6 +38,12 @@ function LoadingMessage() {
   );
 }
 
+/**
+ * How far one touchpad pinch step moves the camera, in meters per unit of wheel delta.
+ * A pinch sends many tiny steps, so the normal scroll zoom made it barely move.
+ */
+const PINCH_ZOOM_SPEED = 0.004;
+
 /** Users who asked their system for less motion don't get the auto-rotation. */
 function prefersReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -47,7 +53,26 @@ function prefersReducedMotion() {
 /** The 3D view of the brain: rotate (drag), zoom (scroll / pinch), pan (right-drag), reset. */
 export function BrainViewer() {
   const controls = useRef<CameraControls>(null);
+  const viewer = useRef<HTMLDivElement>(null);
   const [autoRotate, setAutoRotate] = useState(() => !prefersReducedMotion());
+
+  // A touchpad pinch reaches the page as wheel events with ctrlKey set. We catch those
+  // before the camera controls see them and zoom by a bigger step. Two-finger sliding and
+  // a mouse wheel are left to the camera controls as before. preventDefault stops the
+  // browser from zooming the whole page instead.
+  useEffect(() => {
+    const element = viewer.current;
+    if (!element) return;
+    function onWheel(event: WheelEvent) {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setAutoRotate(false);
+      controls.current?.dolly(-event.deltaY * PINCH_ZOOM_SPEED, true);
+    }
+    element.addEventListener('wheel', onWheel, { capture: true, passive: false });
+    return () => element.removeEventListener('wheel', onWheel, { capture: true });
+  }, []);
 
   function resetView() {
     setAutoRotate(false);
@@ -55,7 +80,7 @@ export function BrainViewer() {
   }
 
   return (
-    <div className="viewer">
+    <div className="viewer" ref={viewer}>
       <Canvas
         camera={{ position: [...START_POSITION], fov: 40, near: 0.01, far: 10 }}
         aria-label="Interactive 3D model of the human brain"
