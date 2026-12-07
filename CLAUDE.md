@@ -70,6 +70,8 @@ npm run format        # fix formatting with Prettier
 npm run build         # type-check (tsc -b) and build for production into dist/
 npm run model:inspect # list the meshes of models/original/3d-vh-m-allen-brain.glb
 npm run model:preview # draw the model colored by structure (docs/research/mapping-preview/)
+                      #   other model/folder: npm run model:preview -- <model.glb> <folder>
+npm run model:optimize # make public/models/brain.glb from the original (simplify + Meshopt)
 ```
 
 TypeScript is pinned to 6.0 because `typescript-eslint` does not support TypeScript 7 yet. Prettier skips `*.md` files on purpose.

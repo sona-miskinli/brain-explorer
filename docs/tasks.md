@@ -32,9 +32,10 @@
   *Done when:* all 9 structures are mapped, and 👤 the owner has seen which gyri make up each lobe.
   > *Note:* Approved by the owner 2026-12-06. Lobes follow the Allen atlas ontology (structure graph 16), the same source the model was drawn from. That ontology has six lobes, so the insular and limbic lobes stay unclickable. The three misplaced meshes are left out, `white_matter_of_hindbrain` counts as cerebellum, and the thalamus means the thalamus proper. All decisions and preview pictures are in `models/mapping.md`; `npm run model:preview` redraws the pictures, and `tests/mapping.test.ts` checks the mapping against `models/mesh-list.md`.
 
-- [ ] **T1.2 Optimize the model**
+- [x] **T1.2 Optimize the model**
   Write `scripts/optimize-model.ts` (plan §3.4). Output `public/models/brain.glb`.
   *Done when:* the file is under ~10 MB and small structures still look correct.
+  > *Note:* 11.4 MB → 1.9 MB, 656k → 216k triangles. Each mesh is simplified on its own with at most 0.5 % shape error (of that mesh's size), then Meshopt-compressed. At 0.2 % the meshes barely shrink; at 1 % the cerebellum and thalamus look faceted; 0.5 % is in between. Hippocampus and amygdala keep 91–94 % of their triangles. All 283 mesh names are kept (checked by `tests/optimized-model.test.ts`). **For T1.3:** the file needs the Meshopt decoder (`useGLTF` has it on by default), and the brain sits about 0.82 m above the origin, so the scene must center it. `npm run model:preview` now also takes a model path and output folder; pictures of the result are in `docs/research/optimized-preview/`. Details in `models/SOURCE.md`.
 
 - [ ] **T1.3 Show the brain**
   Load the model in a 3D canvas. Rotate, zoom, pan. Slow auto-rotate until the first interaction. "Reset view" button. Loading message.
