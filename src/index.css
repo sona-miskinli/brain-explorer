@@ -7,6 +7,61 @@ body {
   margin: 0;
 }
 
-main {
-  padding: 1rem 1.5rem;
+/* The page fills the window: a header on top, the 3D view takes the rest. */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  padding: 0.5rem 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 3D viewer */
+.viewer {
+  position: relative;
+  height: 100%;
+}
+
+/* The canvas takes mouse and touch input itself, so stop the browser from scrolling the page. */
+.viewer canvas {
+  touch-action: none;
+}
+
+.viewer-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  pointer-events: none;
+}
+
+.viewer-controls {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.viewer-controls button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.4rem;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  background: Canvas;
+  color: CanvasText;
+  cursor: pointer;
 }

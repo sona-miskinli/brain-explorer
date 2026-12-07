@@ -37,9 +37,10 @@
   *Done when:* the file is under ~10 MB and small structures still look correct.
   > *Note:* 11.4 MB → 1.9 MB, 656k → 216k triangles. Each mesh is simplified on its own with at most 0.5 % shape error (of that mesh's size), then Meshopt-compressed. At 0.2 % the meshes barely shrink; at 1 % the cerebellum and thalamus look faceted; 0.5 % is in between. Hippocampus and amygdala keep 91–94 % of their triangles. All 283 mesh names are kept (checked by `tests/optimized-model.test.ts`). **For T1.3:** the file needs the Meshopt decoder (`useGLTF` has it on by default), and the brain sits about 0.82 m above the origin, so the scene must center it. `npm run model:preview` now also takes a model path and output folder; pictures of the result are in `docs/research/optimized-preview/`. Details in `models/SOURCE.md`.
 
-- [ ] **T1.3 Show the brain**
+- [x] **T1.3 Show the brain**
   Load the model in a 3D canvas. Rotate, zoom, pan. Slow auto-rotate until the first interaction. "Reset view" button. Loading message.
   *Done when:* spec §6.1 works in Chrome.
+  > *Note:* `src/scene/BrainViewer.tsx` (canvas, lights, drei `CameraControls`, auto-rotate, reset, loading message) and `src/scene/BrainModel.tsx` (loads and centers the model). Every mesh gets one neutral material for now; per-structure colors come with highlighting in T2.2. Auto-rotate turns about once per 40 s and stops for good at the first drag, scroll, pinch or reset. Users whose system asks for reduced motion get no auto-rotation. The model URL uses Vite's `BASE_URL`, so it works both locally and under `/cerebrum-homo/`. The JS bundle is 344 kB gzipped (mostly Three.js) and Vite warns about chunk size; look at that in T5.2.
 
 ## Phase 2: Interacting with structures
 
