@@ -44,9 +44,10 @@
 
 ## Phase 2: Interacting with structures
 
-- [ ] **T2.1 Store**
+- [x] **T2.1 Store**
   Zustand store with the state from plan §5.1 and a single `select(id)` action.
   *Done when:* tests cover select, hide/show and explored tracking.
+  > *Note:* `src/state/store.ts` (state and actions) and `src/state/structures.ts` (the 9 structure ids, checked against `models/mapping.json` by `tests/store.test.ts`). `select(id)` marks the structure explored and un-hides it if it was hidden; `select(null)` goes back to the overview. Other actions: `setHovered`, `setHidden`, `setCortexOpacity` (kept between 0 and 1), `dismissHint`. Only `exploredIds` and `hintDismissed` are saved, in `localStorage` under the key `cerebrum-homo`; saved data is checked on load, so unknown ids or broken data are ignored. Lists are plain arrays rather than `Set`s so they can be saved as JSON. Components read state with `useAppStore((s) => s.selectedId)`; tests use `createAppStore()` with an in-memory storage.
 
 - [ ] **T2.2 Hover**
   Hovering a mapped structure highlights it and shows its name (spec §6.2).

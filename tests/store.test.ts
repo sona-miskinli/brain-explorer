@@ -1,0 +1,150 @@
+import { readFileSync } from 'node:fs';
+import type { StateStorage } from 'zustand/middleware';
+import { describe, expect, it } from 'vitest';
+import { createAppStore } from '../src/state/store.ts';
+import { STRUCTURE_IDS } from '../src/state/structures.ts';
+
+/** A stand-in for the browser's localStorage. Sharing one between two stores acts like a page reload. */
+function memoryStorage(initial: Record<string, string> = {}) {
+  const items = new Map(Object.entries(initial));
+  const storage: StateStorage = {
+    getItem: (key) => items.get(key) ?? null,
+    setItem: (key, value) => void items.set(key, value),
+    removeItem: (key) => void items.delete(key),
+  };
+  return { items, storage: () => storage };
+}
+
+function newStore(initial?: Record<string, string>) {
+  const memory = memoryStorage(initial);
+  return { store: createAppStore(memory.storage), ...memory };
+}
+
+describe('structure ids', () => {
+  it('match the structures in models/mapping.json', () => {
+    const mapping = JSON.parse(readFileSync('models/mapping.json', 'utf8')) as Record<
+      string,
+      unknown
+    >;
+    expect([...STRUCTURE_IDS].sort()).toEqual(Object.keys(mapping).sort());
+  });
+});
+
+describe('store', () => {
+  it('starts on the overview with nothing selected, hidden or explored', () => {
+    const state = newStore().store.getState();
+    expect(state.selectedId).toBeNull();
+    expect(state.hoveredId).toBeNull();
+    expect(state.hiddenIds).toEqual([]);
+    expect(state.cortexOpacity).toBe(1);
+    expect(state.exploredIds).toEqual([]);
+    expect(state.hintDismissed).toBe(false);
+  });
+
+  describe('select', () => {
+    it('selects a structure, and null goes back to the overview', () => {
+      const { store } = newStore();
+      store.getState().select('hippocampus');
+      expect(store.getState().selectedId).toBe('hippocampus');
+      store.getState().select('amygdala');
+      expect(store.getState().selectedId).toBe('amygdala');
+      store.getState().select(null);
+      expect(store.getState().selectedId).toBeNull();
+    });
+
+    it('marks each selected structure explored once', () => {
+      const { store } = newStore();
+      store.getState().select('hippocampus');
+      store.getState().select('thalamus');
+      store.getState().select('hippocampus');
+      store.getState().select(null);
+      expect(store.getState().exploredIds).toEqual(['hippocampus', 'thalamus']);
+    });
+
+    it('shows a hidden structure again when it is selected', () => {
+      const { store } = newStore();
+      store.getState().setHidden('thalamus', true);
+      store.getState().setHidden('amygdala', true);
+      store.getState().select('thalamus');
+      expect(store.getState().hiddenIds).toEqual(['amygdala']);
+    });
+  });
+
+  describe('hide and show', () => {
+    it('hides and shows structures', () => {
+      const { store } = newStore();
+      store.getState().setHidden('cerebellum', true);
+      store.getState().setHidden('brainstem', true);
+      expect(store.getState().hiddenIds).toEqual(['cerebellum', 'brainstem']);
+      store.getState().setHidden('cerebellum', false);
+      expect(store.getState().hiddenIds).toEqual(['brainstem']);
+    });
+
+    it('does not list a structure twice when hidden twice', () => {
+      const { store } = newStore();
+      store.getState().setHidden('cerebellum', true);
+      store.getState().setHidden('cerebellum', true);
+      expect(store.getState().hiddenIds).toEqual(['cerebellum']);
+    });
+  });
+
+  it('tracks the hovered structure', () => {
+    const { store } = newStore();
+    store.getState().setHovered('amygdala');
+    expect(store.getState().hoveredId).toBe('amygdala');
+    store.getState().setHovered(null);
+    expect(store.getState().hoveredId).toBeNull();
+  });
+
+  it('keeps cortex opacity between 0 and 1', () => {
+    const { store } = newStore();
+    store.getState().setCortexOpacity(0.4);
+    expect(store.getState().cortexOpacity).toBe(0.4);
+    store.getState().setCortexOpacity(-1);
+    expect(store.getState().cortexOpacity).toBe(0);
+    store.getState().setCortexOpacity(2);
+    expect(store.getState().cortexOpacity).toBe(1);
+  });
+
+  describe('saving in the browser', () => {
+    it('remembers explored structures and the closed hint after a reload', () => {
+      const { store, items } = newStore();
+      store.getState().select('hippocampus');
+      store.getState().dismissHint();
+
+      const reloaded = newStore(Object.fromEntries(items)).store.getState();
+      expect(reloaded.exploredIds).toEqual(['hippocampus']);
+      expect(reloaded.hintDismissed).toBe(true);
+    });
+
+    it('does not save selection, hover, hidden structures or cortex opacity', () => {
+      const { store, items } = newStore();
+      store.getState().select('hippocampus');
+      store.getState().setHovered('amygdala');
+      store.getState().setHidden('thalamus', true);
+      store.getState().setCortexOpacity(0);
+
+      const reloaded = newStore(Object.fromEntries(items)).store.getState();
+      expect(reloaded.selectedId).toBeNull();
+      expect(reloaded.hoveredId).toBeNull();
+      expect(reloaded.hiddenIds).toEqual([]);
+      expect(reloaded.cortexOpacity).toBe(1);
+    });
+
+    it('ignores unknown or broken saved data', () => {
+      const saved = JSON.stringify({
+        state: {
+          exploredIds: ['hippocampus', 'pineal-gland', 42, 'hippocampus'],
+          hintDismissed: 'yes',
+        },
+        version: 1,
+      });
+      const state = newStore({ 'cerebrum-homo': saved }).store.getState();
+      expect(state.exploredIds).toEqual(['hippocampus']);
+      expect(state.hintDismissed).toBe(false);
+
+      const garbage = newStore({ 'cerebrum-homo': 'not json' }).store.getState();
+      expect(garbage.exploredIds).toEqual([]);
+    });
+  });
+});
