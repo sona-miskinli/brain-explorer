@@ -107,6 +107,40 @@ body {
   cursor: pointer;
 }
 
+/* Evidence label: colored dot + text (spec §7.2). The text alone carries the meaning. */
+.evidence-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+
+.evidence-marker {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  background: var(--evidence-color);
+  /* A thin outline keeps the dot visible on any background. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, CanvasText 35%, transparent);
+}
+
+.evidence-label[data-evidence='established'] {
+  --evidence-color: #2e9e4f;
+}
+
+.evidence-label[data-evidence='debated'] {
+  --evidence-color: #e6b800;
+}
+
+.evidence-label[data-evidence='weak'] {
+  --evidence-color: #ea7a12;
+}
+
+.evidence-label[data-evidence='myth'] {
+  --evidence-color: #d64545;
+}
+
 /* Name of the structure under the mouse. HoverLabel moves it with the pointer. */
 .hover-label {
   position: absolute;
