@@ -141,12 +141,13 @@ Each structure file contains:
 | `latinName` | Latin anatomical name |
 | `altNames` | Other common names (optional) |
 | `group` | Group in the structure list |
-| `meshIds` | Name(s) of the matching part(s) in the 3D model (a lobe may be made of several gyrus meshes) |
 | `summary` | 2–4 sentence plain-language description |
 | `involvedIn` | List of `{ function, evidence, sourceIds }` |
 | `relatedStructures` | List of structure `id`s |
 | `unknowns` | "What we don't know" text |
-| `sources` | List of `{ id, citation, url }` |
+| `sources` | List of `{ id, citation, url }`. `url` is optional: only a real, checkable link (DOI, free online edition, publisher page) |
+
+Which parts of the 3D model belong to a structure is not stored in its content file but in `models/mapping.json`, the one place for that (decided 2026-12-11, T3.1).
 
 A future guided tour will simply be an ordered list of structure `id`s, using the same files.
 

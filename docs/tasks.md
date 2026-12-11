@@ -66,9 +66,10 @@
 
 ## Phase 3: Content system and content
 
-- [ ] **T3.1 Content schema and checks**
+- [x] **T3.1 Content schema and checks**
   Zod schema (plan §4) and Vitest checks (plan §4.3). Add one placeholder structure file to prove it works.
   *Done when:* a deliberately broken file makes `npm test` fail with a clear message.
+  > *Note:* The owner decided (2026-12-11) that content files have **no `meshIds`**: `models/mapping.json` stays the one place for meshes, and the check only makes sure each file's `id` is a structure there. A source's `url` is **optional**, so textbooks don't need a weak link. Spec §7.3 and plan §4 updated. Zod 4 is the new dependency. `src/content/schema.ts` holds the shape (strict, so a misspelled field fails), `src/content/check.ts` turns problems into one-line messages like `hippocampus.json: involvedIn[0].evidence is "proven", but must be one of …`, and `src/content/files.ts` loads every file in `content/structures/` with Vite's `import.meta.glob`. `tests/content.test.ts` checks every real file and covers each rule with a deliberately broken example. Checks run in two rounds: shape problems first, and only once the shape is right the links between fields (sources, related structures, id). `content/structures/hippocampus.json` is a marked placeholder citing Ding et al. 2016 (already checked in `models/SOURCE.md`); T3.11 replaces it. **For T3.3:** the overview has no schema yet (it has no Latin name or group); define it there. **For T4.1:** `STRUCTURE_NAMES` in `src/state/structures.ts` should then come from the content files.
 
 - [ ] **T3.2 Evidence labels**
   A small component showing an evidence label: colored marker + text (spec §7.2).

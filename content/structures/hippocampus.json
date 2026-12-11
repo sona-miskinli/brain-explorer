@@ -1,0 +1,24 @@
+{
+  "id": "hippocampus",
+  "name": "Hippocampus",
+  "latinName": "Hippocampus",
+  "altNames": [],
+  "group": "Deep structures",
+  "summary": "Placeholder. The real description is written in task T3.11.",
+  "involvedIn": [
+    {
+      "function": "Placeholder. The real list of functions is written in task T3.11.",
+      "evidence": "established",
+      "sourceIds": ["ding-2016"]
+    }
+  ],
+  "relatedStructures": [],
+  "unknowns": "Placeholder. The real text is written in task T3.11.",
+  "sources": [
+    {
+      "id": "ding-2016",
+      "citation": "Ding S-L et al. (2016). Comprehensive cellular-resolution atlas of the adult human brain. Journal of Comparative Neurology.",
+      "url": "https://doi.org/10.1002/cne.24080"
+    }
+  ]
+}

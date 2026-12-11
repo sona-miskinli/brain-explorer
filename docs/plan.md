@@ -92,20 +92,19 @@ If the HRA model is missing a structure, see the fallback in `docs/research/3d-m
   "latinName": "Hippocampus",
   "altNames": [],
   "group": "Deep structures",
-  "meshIds": ["hippocampus head", "hippocampus body", "hippocampus tail"],
   "summary": "…",
   "involvedIn": [
-    { "function": "…", "evidence": "established", "sourceIds": ["purves2018"] }
+    { "function": "…", "evidence": "established", "sourceIds": ["purves-2018"] }
   ],
   "relatedStructures": ["amygdala", "thalamus"],
   "unknowns": "…",
   "sources": [
-    { "id": "purves2018", "citation": "…", "url": "…" }
+    { "id": "purves-2018", "citation": "…", "url": "…" }
   ]
 }
 ```
 
-`evidence` is one of: `established`, `debated`, `weak`, `myth` (spec §7.2).
+`evidence` is one of: `established`, `debated`, `weak`, `myth` (spec §7.2). IDs (of structures and of sources) are lowercase words joined by hyphens. A source's `url` is optional. There is no `meshIds` field: the meshes of each structure are listed in `models/mapping.json`.
 
 ### 4.3 Automatic checks (Vitest)
 Run with `npm test`. They fail if:
@@ -113,7 +112,10 @@ Run with `npm test`. They fail if:
 - an `evidence` value is not one of the four allowed values
 - an `involvedIn` item has no `sourceIds`, or points to a source that is not listed
 - a `relatedStructures` entry points to a structure that doesn't exist
-- a `meshIds` entry doesn't exist in `models/mapping.json`
+- a file's `id` doesn't match its file name, or isn't a structure in `models/mapping.json`
+- a field is unknown (e.g. a misspelling), a text is empty, a source `url` is not a web link, or a source id is used twice
+
+The checks live in `src/content/check.ts` (`checkStructureFile`) and run from `tests/content.test.ts`; each problem is one line naming the file and field.
 
 ### 4.4 How content gets written
 Content is where the learning happens, so it follows a fixed process:
