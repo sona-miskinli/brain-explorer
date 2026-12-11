@@ -5,6 +5,7 @@ import { Mesh, MeshStandardMaterial, type Object3D } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
 import { STRUCTURE_IDS, type StructureId } from '../state/structures.ts';
 import { highlight } from './highlight.ts';
+import { applyLayer, findOuterLayer } from './layers.ts';
 import { findStructure } from './meshMapping.ts';
 
 /** Where the optimized model is served from. BASE_URL is "/" locally and "/cerebrum-homo/" on GitHub Pages. */
@@ -81,10 +82,16 @@ function onPointerOut() {
 export function BrainModel() {
   const { scene } = useGLTF(BRAIN_MODEL_URL, false);
   const materials = useMemo(() => assignMaterials(scene), [scene]);
+  // Found after assignMaterials, so it collects the materials the meshes really use.
+  const outerLayer = useMemo(() => (materials ? findOuterLayer(scene) : null), [materials, scene]);
   const hoveredId = useAppStore((s) => s.hoveredId);
   const selectedId = useAppStore((s) => s.selectedId);
+  const cortexOpacity = useAppStore((s) => s.cortexOpacity);
 
   useEffect(() => highlight(materials, hoveredId, selectedId), [materials, hoveredId, selectedId]);
+  useEffect(() => {
+    if (outerLayer) applyLayer(outerLayer, cortexOpacity);
+  }, [outerLayer, cortexOpacity]);
 
   // The model sits where the brain is in the Visible Human body (about 0.82 m above the
   // origin). <Center> moves it so the middle of the brain is at the origin, where the camera looks.

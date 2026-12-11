@@ -59,6 +59,42 @@ body {
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+}
+
+/* "Outer brain: Solid | See-through | Hidden": three buttons joined into one bar. */
+.layer-control {
+  display: flex;
+  align-items: center;
+}
+
+.layer-control-label {
+  margin-right: 0.5rem;
+}
+
+.viewer-controls .layer-control button {
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+.viewer-controls .layer-control button:nth-child(2) {
+  border-radius: 0.4rem 0 0 0.4rem;
+  margin-left: 0;
+}
+
+.viewer-controls .layer-control button:last-child {
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.viewer-controls .layer-control button[aria-pressed='true'] {
+  background: CanvasText;
+  color: Canvas;
 }
 
 .viewer-controls button {
