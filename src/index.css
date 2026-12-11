@@ -65,3 +65,22 @@ body {
   color: CanvasText;
   cursor: pointer;
 }
+
+/* Name of the structure under the mouse. HoverLabel moves it with the pointer. */
+.hover-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.3rem;
+  background: Canvas;
+  color: CanvasText;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hover-label[hidden] {
+  display: none;
+}

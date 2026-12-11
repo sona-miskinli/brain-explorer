@@ -49,9 +49,10 @@
   *Done when:* tests cover select, hide/show and explored tracking.
   > *Note:* `src/state/store.ts` (state and actions) and `src/state/structures.ts` (the 9 structure ids, checked against `models/mapping.json` by `tests/store.test.ts`). `select(id)` marks the structure explored and un-hides it if it was hidden; `select(null)` goes back to the overview. Other actions: `setHovered`, `setHidden`, `setCortexOpacity` (kept between 0 and 1), `dismissHint`. Only `exploredIds` and `hintDismissed` are saved, in `localStorage` under the key `cerebrum-homo`; saved data is checked on load, so unknown ids or broken data are ignored. Lists are plain arrays rather than `Set`s so they can be saved as JSON. Components read state with `useAppStore((s) => s.selectedId)`; tests use `createAppStore()` with an in-memory storage.
 
-- [ ] **T2.2 Hover**
+- [x] **T2.2 Hover**
   Hovering a mapped structure highlights it and shows its name (spec §6.2).
   *Done when:* every one of the 9 structures shows the right name on hover; unmapped meshes don't react.
+  > *Note:* `src/scene/meshMapping.ts` turns a mesh into its structure id (`findStructure`, tested in `tests/mesh-mapping.test.ts`). Each structure has its own material, so the whole structure lights up with a warm glow (emissive color) when hovered; all structures keep the same tissue color otherwise. Only the nearest mesh under the mouse counts, so an unmapped mesh in front blocks the structure behind it. `src/scene/HoverLabel.tsx` shows the name next to the pointer; names live in `STRUCTURE_NAMES` (`src/state/structures.ts`) until the content files exist. Hover is also re-checked whenever the camera moves (auto-rotate, gliding after a drag), otherwise the label kept the old name under a still mouse. Touch input is ignored for hover. Checked in Chrome with the real mouse for all 9; the deep three were checked with the other meshes hidden from the console, since the cortex layer control comes in T2.4. **For T2.3:** `materialsByScene` / `highlight()` in `BrainModel.tsx` is where the selected structure's highlight goes; a pointer cursor fits there too, once clicking does something.
 
 - [ ] **T2.3 Select and focus**
   Clicking a structure selects it, keeps it highlighted, and smoothly moves the camera to it.
