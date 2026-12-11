@@ -1,9 +1,73 @@
 import { Center, useGLTF } from '@react-three/drei';
-import { useMemo } from 'react';
-import { Mesh, MeshStandardMaterial } from 'three';
+import type { ThreeEvent } from '@react-three/fiber';
+import { useEffect, useMemo } from 'react';
+import { Mesh, MeshStandardMaterial, type Object3D } from 'three';
+import { appStore, useAppStore } from '../state/store.ts';
+import { STRUCTURE_IDS, type StructureId } from '../state/structures.ts';
+import { findStructure } from './meshMapping.ts';
 
 /** Where the optimized model is served from. BASE_URL is "/" locally and "/cerebrum-homo/" on GitHub Pages. */
 export const BRAIN_MODEL_URL = `${import.meta.env.BASE_URL}models/brain.glb`;
+
+/** The color of the brain tissue. */
+const BASE_COLOR = '#d9b8ad';
+
+/** A hovered structure glows in this color: added light, so it looks brighter, not repainted. */
+const HIGHLIGHT_GLOW = '#ff9f80';
+const HIGHLIGHT_INTENSITY = 0.45;
+
+/**
+ * Gives every mesh a material: the meshes of one structure share one material, so the whole
+ * structure can be lit up by changing a single material. Unmapped meshes share a plain one.
+ */
+function assignMaterials(scene: Object3D) {
+  // Done once per loaded model. React may run this more than once (Strict Mode does in
+  // development) and keep only one result, so a second run must return the same materials.
+  const done = materialsByScene.get(scene);
+  if (done) return done;
+
+  const plain = new MeshStandardMaterial({ color: BASE_COLOR, roughness: 0.7 });
+  const byStructure = new Map<StructureId, MeshStandardMaterial>(
+    STRUCTURE_IDS.map((id) => [id, plain.clone()]),
+  );
+  scene.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+    const id = findStructure(object);
+    object.material = id ? byStructure.get(id) : plain;
+  });
+  materialsByScene.set(scene, byStructure);
+  return byStructure;
+}
+
+const materialsByScene = new WeakMap<Object3D, Map<StructureId, MeshStandardMaterial>>();
+
+/**
+ * Lights up the given structure and turns the others back to normal. three.js materials are
+ * changed in place; the next frame draws them with the new glow.
+ */
+function highlight(materials: Map<StructureId, MeshStandardMaterial>, litId: StructureId | null) {
+  for (const [id, material] of materials) {
+    const lit = id === litId;
+    material.emissive.set(lit ? HIGHLIGHT_GLOW : '#000000');
+    material.emissiveIntensity = lit ? HIGHLIGHT_INTENSITY : 1;
+  }
+}
+
+/** Hover: the nearest mesh under the mouse decides which structure is hovered (spec §6.2). */
+function onPointerMove(event: ThreeEvent<PointerEvent>) {
+  // R3F hands the event to every mesh under the mouse, nearest first. We only want the
+  // nearest one: an unmapped mesh in front must not light up a structure behind it.
+  event.stopPropagation();
+  // Touch screens have no hover; a tap will select instead (T2.3).
+  if (event.pointerType === 'touch') return;
+  const id = findStructure(event.object);
+  if (appStore.getState().hoveredId !== id) appStore.getState().setHovered(id);
+}
+
+/** The mouse left a mesh. If it moved onto another one, onPointerMove sets that right after. */
+function onPointerOut() {
+  if (appStore.getState().hoveredId !== null) appStore.getState().setHovered(null);
+}
 
 /**
  * The brain model. The file is Meshopt-compressed, so useGLTF needs its Meshopt decoder
@@ -12,20 +76,16 @@ export const BRAIN_MODEL_URL = `${import.meta.env.BASE_URL}models/brain.glb`;
  */
 export function BrainModel() {
   const { scene } = useGLTF(BRAIN_MODEL_URL, false);
+  const materials = useMemo(() => assignMaterials(scene), [scene]);
+  const hoveredId = useAppStore((s) => s.hoveredId);
 
-  // One neutral material for every mesh for now. Highlighting per structure comes in T2.2.
-  useMemo(() => {
-    const material = new MeshStandardMaterial({ color: '#d9b8ad', roughness: 0.7 });
-    scene.traverse((object) => {
-      if (object instanceof Mesh) object.material = material;
-    });
-  }, [scene]);
+  useEffect(() => highlight(materials, hoveredId), [materials, hoveredId]);
 
   // The model sits where the brain is in the Visible Human body (about 0.82 m above the
   // origin). <Center> moves it so the middle of the brain is at the origin, where the camera looks.
   return (
     <Center>
-      <primitive object={scene} />
+      <primitive object={scene} onPointerMove={onPointerMove} onPointerOut={onPointerOut} />
     </Center>
   );
 }

@@ -1,7 +1,8 @@
 import { CameraControls, useProgress } from '@react-three/drei';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Suspense, useEffect, useRef, useState, type RefObject } from 'react';
 import { BrainModel } from './BrainModel.tsx';
+import { HoverLabel } from './HoverLabel.tsx';
 
 /**
  * Where the camera starts: in front of the brain, a little to its left and above.
@@ -24,6 +25,32 @@ function AutoRotate({
   useFrame((_, delta) => {
     if (enabled) controls.current?.rotate(AUTO_ROTATE_SPEED * delta, 0, false);
   });
+  return null;
+}
+
+/**
+ * Hover is normally checked when the mouse moves. But the brain can also move under a still
+ * mouse (auto-rotate, or the camera gliding to a stop after a drag), so we check again every
+ * time the camera moves. Only while the mouse is over the viewer: R3F would otherwise reuse
+ * the mouse's last position inside it and show a label for a mouse that has left.
+ */
+function HoverFollowsCamera({
+  controls,
+  pointerInside,
+}: {
+  controls: RefObject<CameraControls | null>;
+  pointerInside: RefObject<boolean>;
+}) {
+  const events = useThree((state) => state.events);
+  useEffect(() => {
+    const cameraControls = controls.current;
+    if (!cameraControls) return;
+    const recheck = () => {
+      if (pointerInside.current) events.update?.();
+    };
+    cameraControls.addEventListener('update', recheck);
+    return () => cameraControls.removeEventListener('update', recheck);
+  }, [controls, pointerInside, events]);
   return null;
 }
 
@@ -54,6 +81,8 @@ function prefersReducedMotion() {
 export function BrainViewer() {
   const controls = useRef<CameraControls>(null);
   const viewer = useRef<HTMLDivElement>(null);
+  // Whether the mouse is over the 3D canvas (not over a button on top of it).
+  const pointerInside = useRef(false);
   const [autoRotate, setAutoRotate] = useState(() => !prefersReducedMotion());
 
   // A touchpad pinch reaches the page as wheel events with ctrlKey set. We catch those
@@ -84,6 +113,8 @@ export function BrainViewer() {
       <Canvas
         camera={{ position: [...START_POSITION], fov: 40, near: 0.01, far: 10 }}
         aria-label="Interactive 3D model of the human brain"
+        onPointerEnter={() => (pointerInside.current = true)}
+        onPointerLeave={() => (pointerInside.current = false)}
       >
         <hemisphereLight args={['#ffffff', '#555566', 1.2]} />
         <directionalLight position={[1, 2, 2]} intensity={1.6} />
@@ -99,8 +130,10 @@ export function BrainViewer() {
           onStart={() => setAutoRotate(false)}
         />
         <AutoRotate controls={controls} enabled={autoRotate} />
+        <HoverFollowsCamera controls={controls} pointerInside={pointerInside} />
       </Canvas>
       <LoadingMessage />
+      <HoverLabel container={viewer} />
       <div className="viewer-controls">
         <button type="button" onClick={resetView}>
           Reset view
