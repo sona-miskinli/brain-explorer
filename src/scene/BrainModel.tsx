@@ -4,6 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { Mesh, MeshStandardMaterial, type Object3D } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
 import { STRUCTURE_IDS, type StructureId } from '../state/structures.ts';
+import { highlight } from './highlight.ts';
 import { findStructure } from './meshMapping.ts';
 
 /** Where the optimized model is served from. BASE_URL is "/" locally and "/cerebrum-homo/" on GitHub Pages. */
@@ -12,9 +13,11 @@ export const BRAIN_MODEL_URL = `${import.meta.env.BASE_URL}models/brain.glb`;
 /** The color of the brain tissue. */
 const BASE_COLOR = '#d9b8ad';
 
-/** A hovered structure glows in this color: added light, so it looks brighter, not repainted. */
-const HIGHLIGHT_GLOW = '#ff9f80';
-const HIGHLIGHT_INTENSITY = 0.45;
+/**
+ * How far the pointer may move (in pixels) between press and release and still count as a
+ * click. Further than that, it was a drag to turn the brain, not a click on a structure.
+ */
+const CLICK_TOLERANCE = 4;
 
 /**
  * Gives every mesh a material: the meshes of one structure share one material, so the whole
@@ -41,27 +44,28 @@ function assignMaterials(scene: Object3D) {
 
 const materialsByScene = new WeakMap<Object3D, Map<StructureId, MeshStandardMaterial>>();
 
-/**
- * Lights up the given structure and turns the others back to normal. three.js materials are
- * changed in place; the next frame draws them with the new glow.
- */
-function highlight(materials: Map<StructureId, MeshStandardMaterial>, litId: StructureId | null) {
-  for (const [id, material] of materials) {
-    const lit = id === litId;
-    material.emissive.set(lit ? HIGHLIGHT_GLOW : '#000000');
-    material.emissiveIntensity = lit ? HIGHLIGHT_INTENSITY : 1;
-  }
-}
-
 /** Hover: the nearest mesh under the mouse decides which structure is hovered (spec §6.2). */
 function onPointerMove(event: ThreeEvent<PointerEvent>) {
   // R3F hands the event to every mesh under the mouse, nearest first. We only want the
   // nearest one: an unmapped mesh in front must not light up a structure behind it.
   event.stopPropagation();
-  // Touch screens have no hover; a tap will select instead (T2.3).
+  // Touch screens have no hover; a tap selects instead (onClick).
   if (event.pointerType === 'touch') return;
   const id = findStructure(event.object);
   if (appStore.getState().hoveredId !== id) appStore.getState().setHovered(id);
+}
+
+/**
+ * Click (or tap): select the structure under the pointer (spec §6.3). Clicks on unmapped
+ * meshes do nothing, like hover. Clicks on empty space are handled by the canvas
+ * (onPointerMissed in BrainViewer), which clears the selection.
+ */
+function onClick(event: ThreeEvent<MouseEvent>) {
+  // As with hover, only the nearest mesh counts.
+  event.stopPropagation();
+  if (event.delta > CLICK_TOLERANCE) return;
+  const id = findStructure(event.object);
+  if (id) appStore.getState().select(id);
 }
 
 /** The mouse left a mesh. If it moved onto another one, onPointerMove sets that right after. */
@@ -78,14 +82,20 @@ export function BrainModel() {
   const { scene } = useGLTF(BRAIN_MODEL_URL, false);
   const materials = useMemo(() => assignMaterials(scene), [scene]);
   const hoveredId = useAppStore((s) => s.hoveredId);
+  const selectedId = useAppStore((s) => s.selectedId);
 
-  useEffect(() => highlight(materials, hoveredId), [materials, hoveredId]);
+  useEffect(() => highlight(materials, hoveredId, selectedId), [materials, hoveredId, selectedId]);
 
   // The model sits where the brain is in the Visible Human body (about 0.82 m above the
   // origin). <Center> moves it so the middle of the brain is at the origin, where the camera looks.
   return (
     <Center>
-      <primitive object={scene} onPointerMove={onPointerMove} onPointerOut={onPointerOut} />
+      <primitive
+        object={scene}
+        onPointerMove={onPointerMove}
+        onPointerOut={onPointerOut}
+        onClick={onClick}
+      />
     </Center>
   );
 }
