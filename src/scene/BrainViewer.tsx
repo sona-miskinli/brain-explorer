@@ -1,7 +1,10 @@
 import { CameraControls, useProgress } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Suspense, useEffect, useRef, useState, type RefObject } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { MathUtils } from 'three';
+import { appStore, useAppStore } from '../state/store.ts';
 import { BrainModel } from './BrainModel.tsx';
+import { structureFocus } from './focus.ts';
 import { HoverLabel } from './HoverLabel.tsx';
 
 /**
@@ -54,6 +57,41 @@ function HoverFollowsCamera({
   return null;
 }
 
+/**
+ * When a structure is selected (from anywhere: the 3D view now, the list and links later),
+ * the camera glides to it: it looks at the structure's middle, from outside the half on the
+ * camera's side, close enough that the whole structure fits in view (see `structureFocus`).
+ * Placed inside <Suspense> after the model, so it only runs once the model has loaded.
+ */
+function FocusOnSelect({
+  controls,
+  onFocus,
+}: {
+  controls: RefObject<CameraControls | null>;
+  onFocus: () => void;
+}) {
+  const scene = useThree((state) => state.scene);
+  const camera = useThree((state) => state.camera);
+  const selectedId = useAppStore((s) => s.selectedId);
+
+  useEffect(() => {
+    const cameraControls = controls.current;
+    if (!selectedId || !cameraControls) return;
+    const focus = structureFocus(scene, selectedId, camera.position);
+    if (!focus) return;
+    onFocus();
+    const distance = MathUtils.clamp(
+      cameraControls.getDistanceToFitSphere(focus.radius),
+      cameraControls.minDistance,
+      cameraControls.maxDistance,
+    );
+    const position = focus.direction.multiplyScalar(distance).add(focus.target);
+    void cameraControls.setLookAt(...position.toArray(), ...focus.target.toArray(), true);
+  }, [selectedId, controls, scene, camera, onFocus]);
+
+  return null;
+}
+
 /** "Loading the brain… 42 %" while the model downloads. Disappears when loading is done. */
 function LoadingMessage() {
   const { active, progress } = useProgress();
@@ -84,6 +122,9 @@ export function BrainViewer() {
   // Whether the mouse is over the 3D canvas (not over a button on top of it).
   const pointerInside = useRef(false);
   const [autoRotate, setAutoRotate] = useState(() => !prefersReducedMotion());
+  const stopAutoRotate = useCallback(() => setAutoRotate(false), []);
+  // A pointer cursor over structures shows that they can be clicked.
+  const hovering = useAppStore((s) => s.hoveredId !== null);
 
   // A touchpad pinch reaches the page as wheel events with ctrlKey set. We catch those
   // before the camera controls see them and zoom by a bigger step. Two-finger sliding and
@@ -109,18 +150,22 @@ export function BrainViewer() {
   }
 
   return (
-    <div className="viewer" ref={viewer}>
+    <div className="viewer" ref={viewer} data-hovering={hovering || undefined}>
       <Canvas
         camera={{ position: [...START_POSITION], fov: 40, near: 0.01, far: 10 }}
         aria-label="Interactive 3D model of the human brain"
         onPointerEnter={() => (pointerInside.current = true)}
         onPointerLeave={() => (pointerInside.current = false)}
+        // A click that hits no mesh at all clears the selection. R3F only reports it when
+        // the pointer barely moved, so ending a drag over empty space doesn't count.
+        onPointerMissed={() => appStore.getState().select(null)}
       >
         <hemisphereLight args={['#ffffff', '#555566', 1.2]} />
         <directionalLight position={[1, 2, 2]} intensity={1.6} />
         <directionalLight position={[-2, -1, -1]} intensity={0.5} />
         <Suspense fallback={null}>
           <BrainModel />
+          <FocusOnSelect controls={controls} onFocus={stopAutoRotate} />
         </Suspense>
         <CameraControls
           ref={controls}
