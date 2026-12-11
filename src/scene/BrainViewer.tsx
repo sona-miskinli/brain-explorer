@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Suspense, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { MathUtils } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
+import { LayerControl } from '../ui/LayerControl.tsx';
 import { BrainModel } from './BrainModel.tsx';
 import { structureFocus } from './focus.ts';
 import { HoverLabel } from './HoverLabel.tsx';
@@ -180,6 +181,7 @@ export function BrainViewer() {
       <LoadingMessage />
       <HoverLabel container={viewer} />
       <div className="viewer-controls">
+        <LayerControl />
         <button type="button" onClick={resetView}>
           Reset view
         </button>
